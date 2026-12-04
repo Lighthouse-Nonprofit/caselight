@@ -35,7 +35,7 @@ in 2026-07 — the **whole POAM-017 family is closed (a–g)**, finishing with t
 migration and the in-house `caselight_theme`
 ([`docs/compliance/poam-017g-verification.md`](docs/compliance/poam-017g-verification.md)):
 
-- **Ruby 4.0.5 / Rails 8.1.3** — migrated rung by rung (4.2 → 5.0 → 5.1 → 5.2 → 6.0 →
+- **Ruby 4.0.10 / Rails 8.1.4.1** — migrated rung by rung (4.2 → 5.0 → 5.1 → 5.2 → 6.0 →
   6.1 → 7.0 → 7.1 → 7.2 → 8.0 → 8.1), each step verified green before the next. Zeitwerk autoloading and a
   modern gem set throughout (Devise 5, Mongoid 9, ros-apartment 3.4, active_model_serializers 0.10,
   paper_trail 17, factory_bot 6, …).
@@ -118,7 +118,7 @@ your fork's source accordingly.
 
 | Component | Version | Notes |
 |---|---|---|
-| Ruby | 4.0.5 | runs inside the Docker image (`ruby:4.0`, Debian Trixie) |
+| Ruby | 4.0.10 | runs inside the Docker image (`ruby:4.0.10`, Debian Trixie) |
 | Rails | 8.1.4.1 | Rack 3 |
 | PostgreSQL | 17 | primary relational store (pg 1.7) |
 | MongoDB | 8.0 | change / audit history (Mongoid 9.1) |
