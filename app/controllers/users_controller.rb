@@ -114,6 +114,33 @@ class UsersController < AdminController
     end
   end
 
+  # Admin: clear another user's authenticator-app enrollment (lost, replaced or wrong phone) so they
+  # can sign in with their password and enroll again. Mirrors TwoFactorSettingsController#destroy,
+  # which only ever acts on current_user — before this, a locked-out user needed a maintainer on the
+  # rails console. Password, lockout state and passkeys are deliberately untouched. Where the tenant
+  # enforces MFA (EnforcementSetting require_mfa) the user is walked back through enrollment at
+  # their next sign-in. Every reset is a security event (values-free: ids only), because it lowers
+  # an account to a single factor until re-enrollment.
+  def reset_two_factor
+    @user = User.accessible_by(current_ability).find(params[:user_id])
+    if @user == current_user
+      return redirect_to two_factor_settings_path,
+                         alert: t('.use_own_settings', default: 'Use your own two-factor settings page to change your own enrollment.')
+    end
+
+    had_mfa = @user.two_factor_enabled?
+    @user.update!(otp_required_for_login: false, otp_secret: nil, otp_backup_codes: nil, consumed_timestep: nil)
+    AccessLog.security_event!(
+      event_type: 'mfa_reset',
+      request: request,
+      user: current_user,
+      metadata: { 'target_user_id' => @user.id, 'had_mfa' => had_mfa },
+      scrub_query: true
+    )
+    redirect_to user_path(@user),
+                notice: t('.two_factor_reset', default: 'Two-factor authentication was reset — the user signs in with their password and sets it up again.')
+  end
+
   private
 
   def user_params

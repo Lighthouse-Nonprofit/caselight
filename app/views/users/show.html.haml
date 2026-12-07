@@ -32,6 +32,13 @@
               = link_to user_reset_password_path(@user), method: :patch, data: { confirm: t('.confirm_reset_password', default: 'Reset this user’s password to a new temporary one?') } do
                 .btn.btn-outline.btn-info{ title: t('.reset_password', default: 'Reset password') }
                   %i.fa.fa-key
+              -# Lost / replaced phone: clear the authenticator enrollment so the user sets it up again.
+              -# Only offered when there is an enrollment to clear, and never for your own account
+              -# (that lives on the self-service two-factor settings page).
+              - if @user.two_factor_enabled? && @user != current_user
+                = link_to user_reset_two_factor_path(@user), method: :patch, data: { confirm: t('.confirm_reset_two_factor', default: 'Reset two-factor authentication for this user? They will sign in with their password and set it up again.') } do
+                  .btn.btn-outline.btn-warning{ title: t('.reset_two_factor', default: 'Reset two-factor authentication'), 'aria-label': t('.reset_two_factor', default: 'Reset two-factor authentication') }
+                    %i.fa.fa-mobile
               = remove_link(@user, {user_case: @user.cases_count}, 'btn-md')
 
       .ibox-content

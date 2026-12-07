@@ -54,6 +54,11 @@ audit.
   `before_failure` hook (`config/initializers/warden_audit.rb`).
 - **Account lockouts** — `event_type: "account_locked"`. Emitted from the same
   Warden hook when the attempted email maps to a now-`access_locked?` user.
+- **Administrative MFA resets** — `event_type: "mfa_reset"`. Emitted by
+  `UsersController#reset_two_factor` when an administrator clears another
+  user's TOTP enrollment (lost or replaced phone). `user_*` is the acting
+  administrator; `metadata` carries only `target_user_id` and `had_mfa`.
+  Always recorded, like the other security events.
 - **Authorization denials** — `event_type: "access_denied"`. Emitted from the
   `CanCan::AccessDenied` and `Pundit::NotAuthorizedError` `rescue_from` blocks
   in `ApplicationController`.

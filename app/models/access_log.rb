@@ -46,6 +46,8 @@ class AccessLog
   #                        is not inflated by benign expiries. Always unattributed (see
   #                        config/initializers/warden_audit.rb).
   #   "account_locked"   — the attempted account is now locked out
+  #   "mfa_reset"        — an administrator cleared ANOTHER user's TOTP enrollment (users#reset_two_factor).
+  #                        user_* is the acting admin; metadata carries target_user_id + had_mfa only.
   #   "access_denied"    — an authenticated user was refused (CanCan/Pundit)
   #   "record_destroyed" — a successful destroy of a primary record (Phase 6, AU-2; values-free)
   #   "account_disabled" — an inactive account auto-disabled by accounts:disable_inactive (Phase 6)
