@@ -1,4 +1,11 @@
 module ApplicationHelper
+  # TRAINING_SITE=true in the box's .env marks a demo / training install that holds practice data
+  # only. The sign-in page then says so, loudly — staff have landed on a demo while looking for
+  # their organization's real site and spent an afternoon failing to sign in. Off unless set.
+  def training_site?
+    ENV['TRAINING_SITE'].to_s.strip.match?(/\A(1|true|yes|on)\z/i)
+  end
+
   def flash_alert
     if notice
       { 'message-type': 'notice', 'message': notice }
