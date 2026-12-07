@@ -111,6 +111,8 @@ Rails.application.routes.draw do
       # Admin user management (owner ask 2026-08): clear a lockout / reset another user's password.
       patch 'unlock' => 'users#unlock'
       patch 'reset_password' => 'users#reset_password'
+      # Admin: clear another user's TOTP enrollment (lost / replaced phone) so they enroll again.
+      patch 'reset_two_factor' => 'users#reset_two_factor'
     end
   end
 

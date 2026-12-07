@@ -43,6 +43,11 @@ RSpec.describe 'Record-scoped lookups on :foo_id routes', type: :request do
       patch user_unlock_path(admin)
       expect(response).to have_http_status(:not_found)
 
+      admin.update!(otp_secret: User.generate_otp_secret, otp_required_for_login: true)
+      patch user_reset_two_factor_path(admin)
+      expect(response).to have_http_status(:not_found)
+      expect(admin.reload.two_factor_enabled?).to be(true)
+
       get user_version_path(admin)
       expect(response).to have_http_status(:not_found)
     end
