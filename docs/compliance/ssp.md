@@ -34,7 +34,7 @@ cache, and job queue are not exposed to the network.
 
 | Component | Version | Role |
 |---|---|---|
-| Ruby | 4.0.5 (`ruby:4.0`, Debian Trixie) | Runtime |
+| Ruby | 4.0.10 (`ruby:4.0.10`, Debian Trixie) | Runtime |
 | Rails | 8.1.4.1 (Zeitwerk, Rack 3; POAM-020 **closed** 2026-07-19) | Framework |
 | PostgreSQL | 17 (`pg` 1.7) | Primary relational store (schema-per-tenant) |
 | MongoDB | 8.0 (Mongoid 9.1) | Change-history + access-audit store (single shared DB, tenant-field-scoped) |

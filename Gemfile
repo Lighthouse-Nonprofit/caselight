@@ -85,8 +85,8 @@ gem 'rack-attack', '~> 6.7'   # Phase 2: brute-force / rate-limit throttling on 
 # Explicit redis-rb for rack_attack's throttle store (config/initializers/rack_attack.rb uses raw
 # Redis.new). Previously an implicit transitive dep of sidekiq 4; sidekiq 7 switched to redis-client,
 # so without this line the redis gem would silently drop out of the bundle and break rack-attack.
-gem 'redis', '~> 6.0'
-gem 'lograge', '~> 0.15'      # Phase 3: structured (JSON) request logging with audit tags (AU-3)
+gem 'redis', '~> 6.1'
+gem 'lograge', '~> 0.16'      # Phase 3: structured (JSON) request logging with audit tags (AU-3)
 gem 'phony_rails',            '~> 0.15'
 gem 'cancancan', '~> 3.7'
 gem 'pundit', '~> 2.0'
@@ -116,7 +116,7 @@ gem 'friendly_id',            '~> 5.7'
 # wicked_pdf + the wkhtmltox .deb were REMOVED with the unrouted Cambodia government-reports
 # feature (POAM-019 closeout, PR B1) — the archived Qt-WebKit engine is off the box entirely.
 # PDF generation now rides the Chromium/Ferrum PdfRenderer surface (PR B2):
-gem 'ferrum',                 '~> 0.20' # headless-Chromium CDP driver (same engine cuprite runs the
+gem 'ferrum',                 '~> 0.21' # headless-Chromium CDP driver (same engine cuprite runs the
 # feature suite on; test-group cuprite pins the same line, so the two resolve to one version)
 gem 'browser',                '~> 6.2'  # was ~> 2.1 (PR #25); firefox?/platform.mac? unchanged, vestigial modern? spec-stub removed
 gem 'whenever',               '~> 1.1'
@@ -154,7 +154,7 @@ gem 'connection_pool',        '~> 3.0'
 # combo. Driver stays mongo 2.x unpinned (9.0 requires >= 2.18; >= 2.21 covers server 8.0;
 # the lock already resolves the newest 2.x). No mongoid.yml changes: the app deliberately
 # carries zero Mongoid feature-flag config, so the 9.x defaults apply wholesale.
-gem 'mongoid', '~> 9.1.1'
+gem 'mongoid', '~> 9.1.3'
 
 group :development, :test do
   gem 'pry'
@@ -185,7 +185,7 @@ end
 group :development do
   gem 'rails-erd'                    # `rake erd` diagram generator; dev-only tooling
   gem 'letter_opener',        '~> 1.10'
-  gem 'rubocop',              '~> 1.92', require: false
+  gem 'rubocop',              '~> 1.93', require: false
 end
 
 group :test do
@@ -203,4 +203,4 @@ end
 # maintenance; puma is the Rails-default, actively-maintained server (threaded; optional
 # clustered workers via WEB_CONCURRENCY for when the box grows). Config in config/puma.rb;
 # stays in the default group so the production image installs it (the old NOTES #8 rationale).
-gem 'puma', '~> 8.0'
+gem 'puma', '~> 8.1'
