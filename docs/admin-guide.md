@@ -213,6 +213,10 @@ its own. One server per flavor; the mechanism and the demo-box flip runbook are 
 [`../OPERATIONS.md`](../OPERATIONS.md), and the youth flavor is documented end-to-end in
 [`YOUTH-FLAVOR.md`](YOUTH-FLAVOR.md).
 
+A demo or training box can also set `TRAINING_SITE=true` in `.env`: the sign-in page then shows a
+"Training site — practice data only" notice, so staff who reach it while looking for their
+organization's own site know they are in the wrong place. Leave it unset on production boxes.
+
 **Seeding the youth taxonomy.** Seeds are dispatched by `flavor:seed` (and, on demo boxes,
 `flavor:seed_demo`), which fan out to the `youth:*` tasks — `seed_taxonomy` (forms),
 `seed_programs`, `seed_quantitative`, `seed_domains`, `seed_schools`, `seed_sites` (with

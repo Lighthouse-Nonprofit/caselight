@@ -1,5 +1,10 @@
 .row
   .col-12.col-sm-6.offset-sm-3.col-md-4.offset-md-4
+    - if training_site?
+      -# Demo / training install (TRAINING_SITE in .env) — see ApplicationHelper#training_site?.
+      #training-site-banner.alert.alert-warning{ role: 'note' }
+        %strong= t('.training_site_title', default: 'Training site — practice data only.')
+        = t('.training_site_body', default: 'Do not enter real client information here. Accounts on this site are separate: if you are looking for your organization’s CaseLight, use the web address your administrator gave you.')
     .ibox.normal-space
       .ibox-title.text-center
         -# The tenant's own logo when it has one (Organization#logo, the no-code branding hook) —
