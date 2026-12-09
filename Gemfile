@@ -8,7 +8,7 @@ gem 'nokogiri', '~> 1.16'
 gem 'loofah', '~> 2.3'
 gem 'rails-html-sanitizer', '~> 1.4'
 gem 'json', '>= 2.3'
-gem 'tilt', '~> 2.9'
+gem 'tilt', '~> 2.10'
 gem 'benchmark'  # POAM-020: Ruby 4.0 dropped benchmark from default gems and Rails 8.1 no longer
 # pulls it in transitively (8.0 did, via activesupport), so gems that `require 'benchmark'`
 # (mini_magick 4.x, etc.) raise LoadError on boot. Declared explicitly. (Same class as the logger pin.)
