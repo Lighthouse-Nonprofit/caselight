@@ -171,7 +171,7 @@ group :development, :test do
   #   docker compose ... exec app bundle exec rake assets:precompile RAILS_ENV=test
   # (the second matters: test serves public/assets DIGESTED — a stale manifest silently runs
   # months-old JS/CSS under the specs; it hid the whole BS5 bundle once)
-  gem 'cuprite',              '~> 0.20' # js feature-spec driver (Ferrum/CDP)
+  gem 'cuprite',              '~> 0.22' # js feature-spec driver (Ferrum/CDP)
   gem 'shoulda-whenever',     '~> 0.0.2'
   gem 'bullet', '~> 8.3'             # 7.x hard-raises on Mongoid 9 at boot (runtime version
                                      # sniff, invisible to gemspec audits); 8.x supports it.
