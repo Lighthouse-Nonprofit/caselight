@@ -175,6 +175,7 @@ describe 'Family' do
     end
     scenario 'success' do
       find('.client-hub__edit .dropdown-toggle').click
+      settle_dropdown
       find("a[href='#{family_path(family)}'][data-method='delete']").click
       sleep 1
       expect(page).not_to have_content(family.name)

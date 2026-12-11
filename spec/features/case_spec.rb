@@ -141,6 +141,7 @@ feature 'Case' do
     scenario 'success', js: true do
       # UX round 3 (A2): the exit modal opens from the hub header's Actions dropdown
       find('.client-hub__edit .dropdown-toggle').click
+      settle_dropdown
       page.find("a[data-bs-target='#exit-from-case']").click
       within('#exit-from-case') do
         fill_in 'Exit Date', with: '2017-07-01'

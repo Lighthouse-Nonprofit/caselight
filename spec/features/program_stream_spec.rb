@@ -159,7 +159,7 @@ feature 'program_stream' do
   feature 'edit', js: true  do
     before do
       visit program_streams_path
-      expect(page).to have_link(nil)
+      open_program_actions(program_stream)
       click_link(nil, href: edit_program_stream_path(program_stream))
     end
 
@@ -186,7 +186,9 @@ feature 'program_stream' do
 
     context 'save draft' do
       scenario 'valid' do
-        find('span', text: 'Save').click
+        # The draft button is appended by the wizard's JS; target it by id rather than by any
+        # span that happens to read "Save".
+        find('#btn-save-draft').click
         expect(page).to have_content(program_stream.name)
       end
 
@@ -204,6 +206,7 @@ feature 'program_stream' do
     end
 
     scenario 'delete successfully' do
+      open_program_actions(program_stream)
       find("a[href='#{program_stream_path(program_stream)}'][data-method='delete']").click
       expect(page).not_to have_content(program_stream.name)
     end

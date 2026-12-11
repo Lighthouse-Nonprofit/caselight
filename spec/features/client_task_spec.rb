@@ -97,7 +97,12 @@ describe 'Task' do
       visit client_tasks_path(client)
     end
     scenario 'successful' do
-      find("a[href='#{client_task_path(client, overdue_task)}'][data-method='delete']").click
+      # Delete lives in the task detail modal now; the task NAME opens it.
+      click_button overdue_task.name
+      expect(page).to have_css("#taskModal-#{overdue_task.id}.show")
+      within("#taskModal-#{overdue_task.id}") do
+        find("a[href='#{client_task_path(client, overdue_task)}'][data-method='delete']").click
+      end
       sleep 1
       expect(page).to have_content('Task has successfully been deleted')
     end
