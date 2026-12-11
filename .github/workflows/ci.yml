@@ -111,7 +111,7 @@ jobs:
   test:
     name: Test suite (PG 17 / Mongo 8 / Redis)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     env:
       RAILS_ENV: test
       DATABASE_NAME_TEST: oscar_test
@@ -178,3 +178,12 @@ jobs:
         run: bundle exec rails dartsass:build
       - name: RSpec (non-feature suite)
         run: bundle exec rspec spec/models spec/policies spec/serializers spec/decorators spec/helpers spec/mailers spec/requests spec/controllers spec/lib spec/services spec/views spec/schedule_spec.rb
+      # The js feature suite (cuprite driving the runner's Chrome). It sat outside CI until 2026-12
+      # and drifted unnoticed. The first pass runs everything; if anything fails, a second pass
+      # re-runs only those examples (spec/examples.txt), so a one-off timing miss does not redden
+      # the job while a real break, which fails twice, does. --fail-if-no-examples keeps the second
+      # pass from going green when the first one died before recording any failure.
+      - name: RSpec (browser feature suite)
+        run: |
+          echo "127.0.0.1 app.lvh.me" | sudo tee -a /etc/hosts
+          bundle exec rspec spec/features || bundle exec rspec spec/features --only-failures --fail-if-no-examples
