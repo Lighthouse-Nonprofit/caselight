@@ -157,6 +157,7 @@ describe 'Client' do
     end
     scenario 'successfully' do
       find('.client-hub__edit .dropdown-toggle').click
+      settle_dropdown
       first("a[data-method='delete'][href='#{client_path(client.reload)}']").click
       sleep 1
       expect(page).to have_content('Client has been successfully deleted')
@@ -430,6 +431,7 @@ describe 'Client' do
     end
     scenario 'Note', js: true do
       find('.client-hub__edit .dropdown-toggle').click
+      settle_dropdown
       page.find("a[data-bs-target='#exit-from-case']").click
       page.find(:css, '#exit-from-case')
       within '#exit-from-case' do

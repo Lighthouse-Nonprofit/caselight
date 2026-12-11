@@ -87,6 +87,7 @@ describe 'sidebar collapse behavior', js: true do
     visit root_path
     expect(page).to have_css('.profile-element__glyph', visible: :visible)
     find('.profile-element .dropdown-toggle').click
+    settle_dropdown
     within('.profile-element .dropdown-menu') do
       expect(page).to have_link('Log Out', visible: :visible)
         .or have_link('Log out', visible: :visible)

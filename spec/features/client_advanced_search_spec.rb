@@ -9,6 +9,7 @@ feature 'ClientAdvancedSearch', js: true do
   scenario 'Advanced search link' do
     # UX rung 3: secondary actions live in the page-header overflow dropdown
     find('.page-header__more').click
+    settle_dropdown
     expect(page).to have_content 'Advanced Search'
   end
 

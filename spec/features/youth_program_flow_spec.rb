@@ -44,6 +44,7 @@ describe 'Youth program flow', js: true do
 
     visit client_client_enrollments_path(client)
     click_button 'Add Tracking' # the multi-tracking dropdown toggle (a button, not a link)
+    settle_dropdown
     within('.dropdown-menu', match: :first) do
       ['Case Management Contact', 'Mentorship Contact', 'Academic Check-in (Aeries)',
        'Workshop / Student Engagement', 'SMART Goals Review'].each do |name|
