@@ -680,7 +680,7 @@ DEPENDENCIES
   draper (~> 4.0)
   dropzonejs-rails (~> 0.8)
   factory_bot_rails (~> 6.0)
-  ferrum (~> 0.21)
+  ferrum (~> 0.22)
   ffaker (~> 2.25)
   fog-aws
   friendly_id (~> 5.7)
