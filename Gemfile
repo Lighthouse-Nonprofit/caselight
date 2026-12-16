@@ -158,7 +158,7 @@ gem 'mongoid', '~> 9.1.3'
 
 group :development, :test do
   gem 'pry'
-  gem 'ffaker',               '~> 2.25' # fake data for the spec factories only (no app/lib/seed code uses it)
+  gem 'ffaker',               '~> 2.27' # fake data for the spec factories only (no app/lib/seed code uses it)
   # Test stack bumped for Rails 7.0 / Ruby 3.3 (the old caps don't support either):
   gem 'rspec-rails', '~> 8.1'        # was ~> 3.5 -> 6.0 -> 8.0 (PR #20); needs config.fixture_paths (done)
   gem 'factory_bot_rails', '~> 6.0'  # was ~> 4.8
@@ -203,4 +203,4 @@ end
 # maintenance; puma is the Rails-default, actively-maintained server (threaded; optional
 # clustered workers via WEB_CONCURRENCY for when the box grows). Config in config/puma.rb;
 # stays in the default group so the production image installs it (the old NOTES #8 rationale).
-gem 'puma', '~> 8.1'
+gem 'puma', '~> 8.2'
