@@ -26,6 +26,11 @@ require 'rspec/rails'
 ActiveRecord::Migration.maintain_test_schema!
 
 RSpec.configure do |config|
+  # Records each example's last result so `rspec --only-failures` works. CI's browser-suite step
+  # depends on it for its single re-run of failed examples (the copy of this setting in
+  # spec_helper.rb sits inside the generator's =begin/=end block and never took effect).
+  config.example_status_persistence_file_path = 'spec/examples.txt'
+
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
   config.fixture_paths = ["#{::Rails.root}/spec/fixtures"]
 

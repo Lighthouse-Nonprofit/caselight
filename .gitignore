@@ -49,3 +49,4 @@ docker-compose.override.yml
 .flavor_seeded*
 .flavor_demo_seeded*
 /backups/
+/spec/examples.txt

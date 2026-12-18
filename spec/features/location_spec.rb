@@ -65,7 +65,7 @@ describe 'Location' do
   end
 
   feature 'Edit', js: true do
-    let!(:other_location) { create(:location, name: 'Home') }
+    let!(:other_location) { create(:location, name: 'Riverside Annex') }
     before do
       visit locations_path
     end
@@ -85,7 +85,7 @@ describe 'Location' do
         click_button 'Save'
       end
       sleep 1
-      expect(page).to have_content('Home', count: 1)
+      expect(page).to have_content('Riverside Annex', count: 1)
     end
   end
 
