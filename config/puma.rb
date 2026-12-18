@@ -10,12 +10,16 @@
 threads_count = ENV.fetch('RAILS_MAX_THREADS', 5).to_i
 threads threads_count, threads_count
 
-workers ENV.fetch('WEB_CONCURRENCY', 0).to_i
+worker_count = ENV.fetch('WEB_CONCURRENCY', 0).to_i
+workers worker_count
 
 # Mongo client sockets don't survive fork — reconnect per worker if clustered mode is ever
-# enabled (WEB_CONCURRENCY > 0). Safe no-op in single mode; Mongoid 9 formalized fork handling.
-before_worker_boot do
-  Mongoid.reconnect_clients if defined?(Mongoid)
+# enabled (WEB_CONCURRENCY > 0). Registered only then: in single mode Puma never runs the hook
+# and warns about it on every boot.
+if worker_count.positive?
+  before_worker_boot do
+    Mongoid.reconnect_clients if defined?(Mongoid)
+  end
 end
 
 port ENV.fetch('PORT', 3000)
