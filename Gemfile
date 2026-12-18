@@ -116,7 +116,7 @@ gem 'friendly_id',            '~> 5.7'
 # wicked_pdf + the wkhtmltox .deb were REMOVED with the unrouted Cambodia government-reports
 # feature (POAM-019 closeout, PR B1) — the archived Qt-WebKit engine is off the box entirely.
 # PDF generation now rides the Chromium/Ferrum PdfRenderer surface (PR B2):
-gem 'ferrum',                 '~> 0.22' # headless-Chromium CDP driver (same engine cuprite runs the
+gem 'ferrum',                 '~> 1.0' # headless-Chromium CDP driver (same engine cuprite runs the
 # feature suite on; test-group cuprite pins the same line, so the two resolve to one version)
 gem 'browser',                '~> 6.2'  # was ~> 2.1 (PR #25); firefox?/platform.mac? unchanged, vestigial modern? spec-stub removed
 gem 'whenever',               '~> 1.1'
@@ -171,7 +171,7 @@ group :development, :test do
   #   docker compose ... exec app bundle exec rake assets:precompile RAILS_ENV=test
   # (the second matters: test serves public/assets DIGESTED — a stale manifest silently runs
   # months-old JS/CSS under the specs; it hid the whole BS5 bundle once)
-  gem 'cuprite',              '~> 0.22' # js feature-spec driver (Ferrum/CDP)
+  gem 'cuprite',              '~> 1.0' # js feature-spec driver (Ferrum/CDP)
   gem 'shoulda-whenever',     '~> 0.0.2'
   gem 'bullet', '~> 8.3'             # 7.x hard-raises on Mongoid 9 at boot (runtime version
                                      # sniff, invisible to gemspec audits); 8.x supports it.
