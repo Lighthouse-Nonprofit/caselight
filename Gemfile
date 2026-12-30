@@ -4,7 +4,7 @@ gem 'rails', '~> 8.1.4'  # POAM-020: on 8.1.x. 8.0.x was security-only, EOL 2026
 # lands the 8.1 hop ahead of Brakeman's ~2026-09-08 pending-EOL warning (target was 2026-10-31).
 # 8.2 is a future rung, capped out for now by mongoid 9.1 (activemodel < 8.2) / ros-apartment / devise-two-factor
 # (all activemodel/AR < 8.2). Prior: 7.2 closed POAM-005b; 8.0.5 closed POAM-018.
-gem 'nokogiri', '~> 1.16'
+gem 'nokogiri', '~> 1.20'
 gem 'loofah', '~> 2.3'
 gem 'rails-html-sanitizer', '~> 1.4'
 gem 'json', '>= 2.3'
