@@ -4,7 +4,7 @@
 # Pinned to the patch level so a rebuild can never silently reuse an older 4.0.x base, and so
 # Dependabot (docker ecosystem) proposes each new patch as a visible PR. Keep .ruby-version in step:
 # Brakeman reads it for Ruby advisories (CI security job).
-FROM ruby:4.0.10
+FROM ruby:4.1.0
 
 # ruby:4.0 base is a current Debian, apt mirrors live — normal install.
 # libpq-dev for the pg gem; postgresql-client (Trixie ships client 17, matching the server) for
